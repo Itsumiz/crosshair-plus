@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "crosshairplus",
+	"version": "${version}",
+	"name": "Crosshair+",
+	"description": "State-based customizable crosshair & hitbox indicator with per-state colors, blending, opacity, and optional shapes.",
+	"authors": [
+		"Itsumiz"
+	],
+	"contact": {
+		"homepage": "https://github.com/Itsumiz/crosshair-plus",
+		"sources": "https://github.com/Itsumiz/crosshair-plus",
+		"issues": "https://github.com/Itsumiz/crosshair-plus/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/crosshairplus/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.kaity.crosshairplus.CrosshairPlusClient"
+		],
+		"modmenu": [
+			"dev.kaity.crosshairplus.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"crosshairplus.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "${minecraft_dependency}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

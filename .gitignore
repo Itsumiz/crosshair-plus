@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+versions/*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft / Loom run directories
+run/
+versions/*/run/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# IDEs & OS
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db

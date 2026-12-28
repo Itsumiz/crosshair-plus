@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.kaity.crosshairplus.mixin",
+	"compatibilityLevel": "${mixin_compat}",
+	"client": [
+		"CrosshairHudMixin",
+		"DebugCrosshairMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
