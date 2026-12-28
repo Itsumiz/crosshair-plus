@@ -14,6 +14,10 @@ A lightweight, client-side Fabric mod for Minecraft that lets you customize your
 - **Easy In-Game Config Screen**: Live 2x/1x preview across multiple backgrounds, quick color swatches + hex + RGB sliders, and one-click presets.
 - **100% Client-Side & Open Source**: No network requests, no telemetry, only client HUD rendering and local config (`config/crosshairplus.json`).
 
+## Download
+
+Download the latest `.jar` for your Minecraft version from the [GitHub Releases](https://github.com/Itsumiz/crosshair-plus/releases) page and place it in your `mods/` folder alongside **Fabric API**.
+
 ## How to Open Settings
 
 - Press **`K`** in-game (rebindable under Controls → **Crosshair+**)

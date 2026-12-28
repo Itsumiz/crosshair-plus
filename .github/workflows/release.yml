@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build all target versions
+        run: ./gradlew :1.21.11:build :26.1.2:build :26.3:build
+
+      - name: Collect release jars and checksums
+        run: |
+          mkdir -p release-assets
+          for f in versions/*/build/libs/crosshairplus-*.jar; do
+            case "$f" in
+              *-sources.jar) continue ;;
+            esac
+            cp "$f" release-assets/
+          done
+          (cd release-assets && sha256sum crosshairplus-*.jar > SHA256SUMS.txt)
+          ls -la release-assets
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cat <<'EOF' > release-notes.md
+          ## Crosshair+
+
+          A lightweight, open-source, client-side Fabric mod for state-based crosshair customization.
+
+          ### Highlights
+          - **State-Based Crosshair Styles**: Set separate colors, blending (`Solid Color` / `Vanilla Invert`), opacity, and optional shapes (`Corner Brackets`, `Hitmarker X`, `Outer Box`, `Center Dot`) for **Not Hittable**, **Hittable**, and optional **Recharging** states.
+          - **Redesigned Config UI**: Easy 4-tab layout (`States`, `Targeting`, `Display`, `Presets`) with a 2x/1x live preview, tooltips, and one-click presets.
+          - **Targeting & Visibility Controls**: Filter by `Players & Mobs`, `Players & Hostiles`, `Players Only`, or `All Entities`, plus alive/reach/charge checks and vanilla attack bar customization.
+
+          ### Downloads
+          Pick the `.jar` matching your Minecraft version (requires **Fabric Loader** and **Fabric API**):
+          - **Minecraft 1.21.11** (Java 21+) — `crosshairplus-*+mc1.21.11.jar`
+          - **Minecraft 26.1.2** (Java 25+) — `crosshairplus-*+mc26.1.2.jar`
+          - **Minecraft 26.3** (Java 25+) — `crosshairplus-*+mc26.3.jar`
+
+          ### Opening Settings In-Game
+          - Press **`K`** (rebindable under Controls → **Crosshair+**)
+          - Run **`/crosshair`**
+          - Or open through **Mod Menu**
+
+          > All release jars are compiled automatically from this repository via GitHub Actions. Verify integrity with `SHA256SUMS.txt`.
+          EOF
+
+          gh release create "$TAG" release-assets/* \
+            --title "Crosshair+ $TAG" \
+            --notes-file release-notes.md
